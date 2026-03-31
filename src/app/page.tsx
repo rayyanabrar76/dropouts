@@ -1,65 +1,72 @@
-import Image from "next/image";
+import Hero from "@/components/Hero";
+import ProductGrid from "@/components/ProductGrid";
+import CategorySection from "@/components/Category";
+import { PRODUCTS } from "@/data/products";
 
-export default function Home() {
+export default function HomePage() {
+  // We filter the first 4 products to show as "New Arrivals" on the Home Page
+  const featuredProducts = PRODUCTS.slice(0, 4);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="flex flex-col gap-y-32 pb-32 bg-white">
+      {/* 1. Hero Section */}
+      <Hero />
+
+      {/* 2. Product Grid - New Arrivals */}
+      <section className="container mx-auto px-4 sm:px-6 lg:px-8 pt-8 md:pt-12 -mt-16 md:-mt-32 relative z-40">
+        <div className="mb-12 flex items-baseline justify-between border-b border-gray-100 pb-8">
+          <div>
+            <h2 className="text-2xl font-light tracking-widest text-[#0A1128] uppercase md:text-3xl">
+              New Arrivals
+            </h2>
+            <p className="mt-2 text-xs font-medium uppercase tracking-widest text-gray-400">
+              Spring / Summer 2026 Collection
+            </p>
+          </div>
+          
+         <a href="/shop" className="group flex items-center text-[10px] font-bold uppercase tracking-[0.3em] text-[#0A1128] transition-colors hover:text-[#C5A059]">
+  <span className="mr-2">View All</span>
+  <div className="h-px w-6 bg-[#0A1128] transition-all group-hover:w-10 group-hover:bg-[#C5A059]" />
+</a>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <ProductGrid products={featuredProducts} />
+      </section>
+
+      {/* 3. Category Section */}
+      <CategorySection />
+
+      {/* 4. Newsletter/Promo Banner */}
+      <section className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden bg-[#0A1128] px-8 py-20 text-center text-white border border-[#C5A059]/10 rounded-3xl">
+          <div className="relative z-10 mx-auto max-w-2xl">
+            <h2 className="text-2xl font-light tracking-[0.3em] uppercase md:text-4xl">
+              Become a <span className="text-[#C5A059] italic">Dropouts</span> Retailer.
+            </h2>
+            <p className="mt-6 text-sm font-light leading-relaxed tracking-wide text-gray-300">
+              Join hundreds of boutiques and independent shops stocking our denim. Free to apply. Instant access for verified retailers.
+            </p>
+            
+            {/* REMOVED onSubmit to fix the Runtime Error */}
+            <form className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+              <input
+                type="email"
+                placeholder="Enter your email"
+                className="w-full max-w-xs border-b border-gray-500 bg-transparent px-2 py-3 text-sm text-white placeholder-gray-500 transition-colors focus:border-[#C5A059] focus:outline-none sm:w-80"
+              />
+              <button 
+                type="submit"
+                className="w-full bg-[#C5A059] px-10 py-4 text-[10px] font-bold uppercase tracking-[0.2em] text-[#0A1128] transition-all hover:bg-white hover:text-[#0A1128] sm:w-auto active:scale-95"
+              >
+                Start Your Application
+              </button>
+            </form>
+          </div>
+          
+          <div className="absolute right-[-10%] top-[-20%] h-64 w-64 rounded-full bg-[#C5A059]/5 blur-[80px]" />
+          <div className="absolute left-[-5%] bottom-[-10%] h-48 w-48 rounded-full bg-white/5 blur-[60px]" />
         </div>
-      </main>
+      </section>
     </div>
   );
 }
